@@ -1,0 +1,6 @@
+# World generator (not needed to run the worlds). Tested versions; others may change the PNG/OBJ bytes,
+# which check.py reports. Ubuntu 24.04: use apt instead (README section 12); this file is for a virtual
+# environment on other systems: python3 -m venv venv && . venv/bin/activate && pip install -r requirements.txt
+numpy==1.26.4
+opencv-contrib-python==4.6.0.66   # needs cv2.aruco (DICT_4X4_50, DICT_APRILTAG_36h11); in 4.6 aruco is in contrib
+Pillow==10.2.0            # logo sign text, DejaVu Sans Bold from /usr/share/fonts/truetype/dejavu

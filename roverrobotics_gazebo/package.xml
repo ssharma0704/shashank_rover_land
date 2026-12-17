@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>roverrobotics_gazebo</name>
+  <version>1.2.0</version>
+  <description>Rover Land: Gazebo Harmonic test worlds and launch files for Rover Robotics robots (one or several per world)</description>
+  <maintainer email="shashank@roverrobotics.com">Shashank Sharma</maintainer>
+  <license>Apache-2.0</license>
+
+  <author email="info@roverrobotics.com">Rover Robotics</author>
+  <author email="shashank@roverrobotics.com">Shashank Sharma</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>gz_sim_vendor</depend>
+  <depend>gz_plugin_vendor</depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+  
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>roverrobotics_description</exec_depend>
+  <!-- pad driving in the simulation (sim_teleop.launch.py) -->
+  <exec_depend>roverrobotics_input_manager</exec_depend>
+  <exec_depend>joy_linux</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <!-- 0.0.9 / 0.0.8 are the first versions that include the Python libraries city_traffic.py imports
+       (gz.transport13, gz.msgs10) -->
+  <depend version_gte="0.0.9">gz_transport_vendor</depend>
+  <exec_depend version_gte="0.0.8">gz_msgs_vendor</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+    <gazebo_ros gazebo_model_path="${prefix}/models" plugin_path="${prefix}/lib"/>
+  </export>
+</package>
