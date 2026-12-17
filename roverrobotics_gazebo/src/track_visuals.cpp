@@ -1,4 +1,4 @@
-// Gazebo Harmonic (gz-sim 8) system: moving tread lugs on the Rover Pro tracks (visual only).
+// Gazebo Jetty (gz-sim 10) system: moving tread lugs on the Rover Pro tracks (visual only).
 //
 // The simulated Pro drives on rows of driven rollers (no belt), so the track meshes stand still.
 // This system adds small lug visuals to each belt and moves them along the belt outline by the belt

@@ -8,7 +8,7 @@ Left stick: forward/back. Right stick left/right: turn. Right stick up/down: Rov
 D-pad up/down and left/right: raise or lower the speed limits.
 
 Runs joy_linux (reads the pad) and roverrobotics_input_manager's joys_manager (pad -> Twist), the same nodes the
-real robots use, with the mapping in config/sim_topics.yaml. Needs: sudo apt install ros-jazzy-joy-linux, and
+real robots use, with the mapping in config/sim_topics.yaml. Needs: sudo apt install ros-lyrical-joy-linux, and
 roverrobotics_input_manager in the workspace (it comes with roverrobotics_ros2, see the README).
 """
 
@@ -33,7 +33,7 @@ def _launch(context):
     for pkg, how in (('roverrobotics_input_manager', 'it comes with roverrobotics_ros2: run `vcs import < '
                       'rover_land/rover.repos` in src, then `colcon build --packages-up-to roverrobotics_gazebo '
                       'roverrobotics_input_manager`'),
-                     ('joy_linux', 'sudo apt install ros-jazzy-joy-linux')):
+                     ('joy_linux', 'sudo apt install ros-lyrical-joy-linux')):
         try:
             get_package_share_directory(pkg)
         except PackageNotFoundError:

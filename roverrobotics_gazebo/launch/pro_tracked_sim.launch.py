@@ -1,4 +1,4 @@
-"""Rover Pro, tracked (flipper) configuration, in Gazebo Harmonic (gz-sim 8).
+"""Rover Pro, tracked (flipper) configuration, in Gazebo Jetty (gz-sim 10).
 
 Drive it like the real robot: publish /cmd_vel (linear.x, angular.z; angular.y = raw
 flipper effort, e.g. the PS4/PS5 teleop with topics_pro.yaml). pro_sim_cmd_vel.py turns
