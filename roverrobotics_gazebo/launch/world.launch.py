@@ -1,4 +1,4 @@
-"""Rover test worlds (Gazebo Harmonic): Rover Land proving ground and sidewalk, any Rover robot, optional drone.
+"""Rover test worlds (Gazebo Jetty): Rover Land proving ground and sidewalk, any Rover robot, optional drone.
 
   ros2 launch roverrobotics_gazebo world.launch.py world:=proving_ground robot:=pro spawn_zone:=ramp_15
   ros2 launch roverrobotics_gazebo world.launch.py world:=sidewalk robot:=max_4wd spawn_zone:=footpath_north

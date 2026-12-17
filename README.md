@@ -1,10 +1,36 @@
 # Rover Land
 
+> [!WARNING]
+> **The `lyrical` branch is under development.** It is the port of Rover Land to ROS 2 Lyrical and Gazebo Jetty on
+> Ubuntu 26.04. For the stable version use the
+> [`jazzy` branch](https://github.com/RoverRobotics/rover_land/tree/jazzy).
+
+**Lyrical test status (December 2026).** ✅ passed, ⏳ not tested yet. Tested without a window (headless) or on a
+virtual screen, in a container.
+
+| What | State |
+|---|---|
+| Robots: every model in the [robot list](#robots-robot) | ✅ drive, turn, stop, odometry; lidar and IMU where the model has them |
+| Rover Pro flippers, 5 and 10 cm steps, 20° ramp | ✅ same results as on Jazzy |
+| Rover Pro on 15 cm steps and stairs | ⏳ not climbed by the automatic test, on Jazzy either; needs a person driving |
+| Worlds: Rover Land, city, depot, maze, warehouse, climb lanes, track test | ✅ load, robot drives, lidar sees the world |
+| City traffic and crossing signals | ✅ |
+| Drone, forward camera, two robots in one world | ✅ |
+| Nav2 and SLAM with [roverrobotics_ros2](https://github.com/ssharma0704/shashank-roverrobotics_ros2/tree/lyrical) (`lyrical`) | ✅ a Mini mapped the maze and Nav2 reported two goals reached (true position up to 0.5 m off, not tuned yet) |
+| Gazebo window on a real desktop, graphics cards, RViz | ⏳ |
+| PS4 and PS5 controllers | ⏳ |
+
+Known difference: with Ubuntu 26.04's OpenCV 4.10 and default settings, the drone landing pad's outer marker (16) is not
+detected, only the inner one (3).
+
+---
+
+
 **A ready-made test ground for Rover Robotics robots in Gazebo.** Drive a Rover Pro up stairs and ramps, take a Rover
 Max through an apple orchard, dock a Mini at a loading bay or fly a drone onto a marked landing pad, all on your own
 computer, with no robot needed.
 
-Rover Land runs on **ROS 2 Jazzy** and **Gazebo Harmonic**, on **Ubuntu 24.04**.
+Rover Land runs on **ROS 2 Lyrical** and **Gazebo Jetty**, on **Ubuntu 26.04**.
 
 | | |
 |---|---|
@@ -37,21 +63,21 @@ Rover Land runs on **ROS 2 Jazzy** and **Gazebo Harmonic**, on **Ubuntu 24.04**.
 
 | | Minimum | Recommended |
 |---|---|---|
-| Operating system | Ubuntu 24.04 (native, not a virtual machine) | same |
+| Operating system | Ubuntu 26.04 (native, not a virtual machine) | same |
 | CPU | 4 cores | 8 cores or more |
 | Memory | 8 GB | 16 GB (each running Rover Land uses about 4.5 GB) |
 | Graphics | Any GPU with OpenGL 3.3 | A separate NVIDIA (with the NVIDIA driver) or AMD Radeon card |
 | Disk | 5 GB free | 10 GB |
 
-Windows users: use Ubuntu 24.04 on a separate partition. WSL2 can work but 3D graphics are slow and are not supported here.
+Windows users: use Ubuntu 26.04 on a separate partition. WSL2 can work but 3D graphics are slow and are not supported here.
 
 ## 2. Install (about 20 minutes, once)
 
 Copy each block into a terminal (**Ctrl+Alt+T** opens one). Lines starting with `#` are comments.
 
-### 2.1 Install ROS 2 Jazzy
+### 2.1 Install ROS 2 Lyrical
 
-If `ls /opt/ros/jazzy` already shows files, skip to 2.2.
+If `ls /opt/ros/lyrical` already shows files, skip to 2.2.
 
 ```bash
 # Allow packages from the ROS servers
@@ -61,27 +87,27 @@ export ROS_APT_SOURCE_VERSION=$(curl -s https://api.github.com/repos/ros-infrast
 curl -L -o /tmp/ros2-apt-source.deb "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release && echo $VERSION_CODENAME)_all.deb"
 sudo dpkg -i /tmp/ros2-apt-source.deb
 
-# ROS 2 Jazzy desktop (includes RViz)
-sudo apt update && sudo apt install -y ros-jazzy-desktop
+# ROS 2 Lyrical desktop (includes RViz)
+sudo apt update && sudo apt install -y ros-lyrical-desktop
 ```
 
-The official guide, if anything here fails: https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html
+The official guide, if anything here fails: https://docs.ros.org/en/lyrical/Installation/Ubuntu-Install-Debs.html
 
 ### 2.2 Install Gazebo and the build tools
 
 ```bash
-sudo apt install -y ros-jazzy-ros-gz ros-jazzy-xacro ros-jazzy-teleop-twist-keyboard \
+sudo apt install -y ros-lyrical-ros-gz ros-lyrical-xacro ros-lyrical-teleop-twist-keyboard \
                     python3-colcon-common-extensions python3-rosdep python3-vcstool git
 
 # rosdep finds and installs dependencies for you (first time only)
 sudo rosdep init 2>/dev/null; rosdep update
 ```
 
-`ros-jazzy-ros-gz` installs Gazebo Harmonic together with the ROS 2 connection, so you do not install Gazebo separately.
+`ros-lyrical-ros-gz` installs Gazebo Jetty together with the ROS 2 connection, so you do not install Gazebo separately.
 
-`ros-jazzy-ros-gz` also brings Gazebo's Python libraries, which the city world's traffic and crossing signals
-(`scripts/city_traffic.py`) use. They are in `ros-jazzy-gz-transport-vendor` 0.0.9 and `ros-jazzy-gz-msgs-vendor`
-0.0.8 or newer, so if ROS was already installed on this machine, bring it up to date first:
+`ros-lyrical-ros-gz` also brings Gazebo's Python libraries, which the city world's traffic and crossing signals
+(`scripts/city_traffic.py`) use. If ROS was already
+installed on this machine, bring it up to date first:
 
 ```bash
 sudo apt update && sudo apt upgrade
@@ -91,7 +117,7 @@ sudo apt update && sudo apt upgrade
 
 ```bash
 mkdir -p ~/rover_ws/src && cd ~/rover_ws/src
-git clone -b jazzy https://github.com/RoverRobotics/rover_land.git
+git clone -b lyrical https://github.com/ssharma0704/shashank_rover_land.git rover_land
 vcs import < rover_land/rover.repos          # also downloads roverrobotics_ros2 (the robot models)
 
 cd ~/rover_ws
@@ -107,7 +133,7 @@ colcon build --symlink-install --packages-up-to roverrobotics_gazebo
 ### 2.4 Load the workspace in every new terminal
 
 ```bash
-echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
+echo "source /opt/ros/lyrical/setup.bash" >> ~/.bashrc
 echo "source ~/rover_ws/install/setup.bash" >> ~/.bashrc
 source ~/.bashrc
 ```
@@ -383,7 +409,7 @@ positions in `roverrobotics_gazebo/worlds/markers.yaml`, for testing detection.
 | `No Gazebo world is running` (from `spawn_robot.launch.py`) | Start the world first with `world.launch.py`, in a terminal with the same `ROS_DOMAIN_ID` and `GZ_PARTITION`. |
 | Different `ROS_DOMAIN_ID` in two terminals | Topics are invisible across domains: use the same value (or none) in every terminal. |
 | Warnings like `gz_frame_id … not defined in SDF` or `Ogre2Camera::SetVisibilityMask` | Expected; harmless. |
-| `ModuleNotFoundError: No module named 'gz'` from `city_traffic.py` (city world) | Your ROS packages are older than the ones that include Gazebo's Python libraries (`ros-jazzy-gz-transport-vendor` 0.0.9). Update them: `sudo apt update && sudo apt upgrade`, then open a new terminal. Or start the city without traffic: `world:=sidewalk traffic:=false`. |
+| `ModuleNotFoundError: No module named 'gz'` from `city_traffic.py` (city world) | Gazebo's Python libraries are missing or out of date: `sudo apt update && sudo apt upgrade`, then open a new terminal. Or start the city without traffic: `world:=sidewalk traffic:=false`. |
 | `depot` world takes long to start | It downloads its model from Gazebo Fuel the first time; needs internet. |
 
 Still stuck? Open an issue: https://github.com/RoverRobotics/rover_land/issues (include the full terminal output).
@@ -407,6 +433,7 @@ Still stuck? Open an issue: https://github.com/RoverRobotics/rover_land/issues (
   `roverrobotics_gazebo/worlds/generator/`. Do not edit those `.sdf` files by hand: change the generator, then
 
   ```bash
+  # on Ubuntu 24.04: newer OpenCV and numpy versions write slightly different files
   sudo apt install python3-numpy python3-opencv python3-pil fonts-dejavu-core    # once
   cd roverrobotics_gazebo/worlds/generator
   python3 gen_assets.py && python3 gen_worlds.py
@@ -414,7 +441,7 @@ Still stuck? Open an issue: https://github.com/RoverRobotics/rover_land/issues (
   ```
 - **Add a robot:** add one line to the robot table at the top of `roverrobotics_gazebo/launch/rr_robots.py` (URDF and camera mount).
 - **Package guide:** `roverrobotics_gazebo/README.md` has the details: every argument, the worlds' features, how multi-robot naming works, the tracked Pro model, the drone and measured speeds.
-- **Contributing:** open a pull request against `jazzy`. CI builds the package and runs `check.py`.
+- **Contributing:** open a pull request against `lyrical`. CI builds the package and runs `check.py`.
 
 ## Licence
 

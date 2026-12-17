@@ -35,11 +35,11 @@ import rclpy
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from std_msgs.msg import String
 
-from gz.msgs10.clock_pb2 import Clock
-from gz.msgs10.material_color_pb2 import MaterialColor
-from gz.msgs10.pose_v_pb2 import Pose_V
-from gz.msgs10.twist_pb2 import Twist
-from gz.transport13 import Node as GzNode
+from gz.msgs.clock_pb2 import Clock
+from gz.msgs.material_color_pb2 import MaterialColor
+from gz.msgs.pose_v_pb2 import Pose_V
+from gz.msgs.twist_pb2 import Twist
+from gz.transport import Node as GzNode
 
 OBST_R = 0.8         # radius assumed for a robot / drone (covers the Mega)
 OBST_GAP = 1.2       # vehicle front stops this far from the obstacle's edge
@@ -54,11 +54,11 @@ def service_worker(world, jobs, results, parent):
     """Runs in its own process: gz service calls (set_pose, scene/info). A gz-transport Python request()
     in a process that also has busy subscriptions (clock, poses) can stall for a long time, so the
     control process only publishes and subscribes and leaves the requests to this process."""
-    from gz.msgs10.boolean_pb2 import Boolean
-    from gz.msgs10.empty_pb2 import Empty
-    from gz.msgs10.pose_pb2 import Pose
-    from gz.msgs10.scene_pb2 import Scene
-    from gz.transport13 import Node
+    from gz.msgs.boolean_pb2 import Boolean
+    from gz.msgs.empty_pb2 import Empty
+    from gz.msgs.pose_pb2 import Pose
+    from gz.msgs.scene_pb2 import Scene
+    from gz.transport import Node
     signal.signal(signal.SIGINT, signal.SIG_IGN)     # exits with its parent (Ctrl-C goes to the parent)
     node = Node()
     last = 0.0
@@ -312,7 +312,7 @@ class Traffic:
                 t = self.sim_t
             if t is None:
                 if wall - waited > 30:
-                    log.warn('no clock from /world/%s/clock yet' % self.world)
+                    log.warning('no clock from /world/%s/clock yet' % self.world)
                     waited = wall
                 time.sleep(0.2)
                 continue
