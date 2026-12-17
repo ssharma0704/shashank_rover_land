@@ -4,9 +4,9 @@ name: CI
 
 on:
   push:
-    branches: [jazzy]
+    branches: [lyrical]
   pull_request:
-    branches: [jazzy]
+    branches: [lyrical]
 
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
   build-and-check:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    container: ros:jazzy-ros-base
+    container: ros:lyrical-ros-base
     defaults:
       run:
         shell: bash
@@ -47,7 +47,7 @@ jobs:
       - name: Gazebo's Python libraries come with ROS (city traffic)
         run: |
           source /opt/ros/$ROS_DISTRO/setup.bash
-          python3 -c "import gz.transport13, gz.msgs10"
+          python3 -c "import gz.transport, gz.msgs"
 
       - name: Check the launch files load
         run: |
@@ -55,7 +55,15 @@ jobs:
           ros2 launch roverrobotics_gazebo world.launch.py list_zones:=true
           ros2 launch roverrobotics_gazebo world.launch.py world:=sidewalk list_zones:=true
 
+  # The generator's output is compared byte for byte, so it runs on the tool versions it was written with
+  # (Ubuntu 24.04: OpenCV 4.6, numpy 1.26), not on the ones Lyrical brings. The worlds do not depend on ROS.
+  generated-worlds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
       - name: Generated worlds match the generator
         run: |
-          apt-get install -y python3-numpy python3-opencv python3-pil fonts-dejavu-core
-          cd src/rover_land/roverrobotics_gazebo/worlds/generator && python3 check.py
+          sudo apt-get update
+          sudo apt-get install -y python3-numpy python3-opencv python3-pil fonts-dejavu-core
+          cd roverrobotics_gazebo/worlds/generator && /usr/bin/python3 check.py

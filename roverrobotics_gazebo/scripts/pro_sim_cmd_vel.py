@@ -68,7 +68,7 @@ class ProSimCmdVel(Node):
 
     def on_cmd_vel(self, msg):
         if not all(math.isfinite(v) for v in (msg.linear.x, msg.angular.z, msg.angular.y)):
-            self.get_logger().warn('non-finite cmd_vel ignored', throttle_duration_sec=2.0)
+            self.get_logger().warning('non-finite cmd_vel ignored', throttle_duration_sec=2.0)
             return
         self.last = msg
         self.last_time = self.get_clock().now()

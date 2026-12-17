@@ -1,6 +1,6 @@
 # roverrobotics_gazebo
 
-Gazebo Harmonic (gz-sim 8, ROS 2 Jazzy) worlds and launch files for Rover robots.
+Gazebo Jetty (gz-sim 10, ROS 2 Lyrical) worlds and launch files for Rover robots.
 
 ## Rover Pro, tracked (flipper) configuration
 

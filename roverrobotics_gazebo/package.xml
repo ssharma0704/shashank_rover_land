@@ -3,7 +3,7 @@
 <package format="3">
   <name>roverrobotics_gazebo</name>
   <version>1.2.0</version>
-  <description>Rover Land: Gazebo Harmonic test worlds and launch files for Rover Robotics robots (one or several per world)</description>
+  <description>Rover Land: Gazebo Jetty test worlds and launch files for Rover Robotics robots (one or several per world)</description>
   <maintainer email="shashank@roverrobotics.com">Shashank Sharma</maintainer>
   <license>Apache-2.0</license>
 
@@ -33,7 +33,7 @@
   <exec_depend>tf2_ros</exec_depend>
   <exec_depend>python3-yaml</exec_depend>
   <!-- 0.0.9 / 0.0.8 are the first versions that include the Python libraries city_traffic.py imports
-       (gz.transport13, gz.msgs10) -->
+       (gz.transport, gz.msgs) -->
   <depend version_gte="0.0.9">gz_transport_vendor</depend>
   <exec_depend version_gte="0.0.8">gz_msgs_vendor</exec_depend>
 
