@@ -258,8 +258,8 @@ ros2 launch roverrobotics_gazebo world.launch.py robot:=pro spawn_zone:=stairs_i
 | `pro` (default) | Rover Pro, tracked, with front flippers |
 | `pro_4wd`, `pro_2wd` | Rover Pro on wheels (4WD skid steer, or 2WD with castors) |
 | `zero` | Rover Zero (uses the 2WD model) |
-| `mini`, `mini_2wd` | Rover Mini |
-| `miti`, `miti_65`, `miti_neo` | Rover Miti variants |
+| `mini` | Rover Mini |
+| `miti`, `miti_neo` | Rover Miti variants |
 | `max` (= `max_4wd` = `max_150`), `max_130`, `max_150_neo`, `max_130_neo`, `max_2wd` | Rover Max with 15 in or 13 in wheels |
 | `mega` | Rover Mega |
 | `none` | no ground robot (for example, only the drone) |
@@ -375,7 +375,7 @@ The drone holds a velocity, not a position, so it drifts slowly when hovering.
 | `/clock` | `rosgraph_msgs/Clock` | simulation time (use `use_sim_time:=true` in your own nodes) |
 
 See the data: add `rviz:=true` to the launch, or run `ros2 topic list` and `ros2 topic echo /odometry/wheels`.
-The `mini_2wd`, `max_130_neo` and `max_150_neo` models have no lidar or IMU.
+The `max_130_neo` and `max_150_neo` models have no lidar or IMU.
 
 The markers in the worlds (46 ArUco 4x4_50, 4 AprilTag 36h11, a drone landing board) are listed with their
 positions in `roverrobotics_gazebo/worlds/markers.yaml`, for testing detection.
