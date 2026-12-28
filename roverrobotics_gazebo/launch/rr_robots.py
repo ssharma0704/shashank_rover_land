@@ -30,9 +30,7 @@ WHEELED = {
     'pro_2wd': ('rover_2wd.urdf', 0.25, 0.26),
     'zero': ('rover_2wd.urdf', 0.25, 0.26),        # no Zero URDF exists; the 2WD + castor base stands in
     'mini': ('mini.urdf', 0.25, 0.27),
-    'mini_2wd': ('mini_2wd.urdf', 0.25, 0.27),
     'miti': ('miti.urdf', 0.25, 0.33),
-    'miti_65': ('miti_65.urdf', 0.25, 0.29),
     'miti_neo': ('miti_neo.urdf', 0.25, 0.34),
     'max': ('max_150.urdf', 0.30, 0.39),           # Max 4WD, 15 in wheels (same as max_4wd)
     'max_4wd': ('max_150.urdf', 0.30, 0.39),
@@ -49,7 +47,7 @@ PRO_CAMERA = (0.25, 0.22)
 # IMU accessories, so a second robot would load them again: the second Sensors system builds a second render
 # scene and crashes the server ("Visual ... already exists", segfault in SceneManager::CreateLight). Robots are
 # therefore spawned without them, and world.launch.py loads both once with this static helper model, which also
-# lets cameras render for robots without a lidar (mini_2wd, max_130_neo, max_150_neo) and for the drone.
+# lets cameras render for robots without a lidar (max_130_neo, max_150_neo) and for the drone.
 SENSORS_HELPER_SDF = ('<?xml version="1.0"?><sdf version="1.9"><model name="rr_sensors_system"><static>true</static>'
                       '<pose>0 0 -5 0 0 0</pose><link name="l"/>'
                       '<plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">'
