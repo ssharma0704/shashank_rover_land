@@ -54,6 +54,39 @@ jobs:
           source install/setup.bash
           ros2 launch roverrobotics_gazebo world.launch.py list_zones:=true
           ros2 launch roverrobotics_gazebo world.launch.py world:=sidewalk list_zones:=true
+          ros2 launch roverrobotics_gazebo sim_teleop.launch.py --show-args
+
+      - name: Every robot model and button map is found
+        run: |
+          source install/setup.bash
+          python3 - <<'EOF'
+          import glob
+          import os
+          import re
+          import sys
+
+          from ament_index_python.packages import get_package_share_directory
+
+          sys.path.insert(0, os.path.join(get_package_share_directory('roverrobotics_gazebo'), 'launch'))
+          import rr_robots
+
+          for robot in rr_robots.ROBOTS:
+              rr_robots.robot_actions(robot, '', 0, 0, 0, 0)
+              print('ok', robot)
+          # the launch files for one robot name their model themselves
+          urdf_dir = os.path.join(rr_robots.description_share(), 'urdf')
+          for launch in sorted(glob.glob(os.path.join(sys.path[0], '*.launch.py'))):
+              with open(launch) as fh:
+                  for folder, model in re.findall(r"'urdf', '(\w+)', '(\w+\.urdf)'", fh.read()):
+                      path = os.path.join(urdf_dir, folder, model)
+                      assert os.path.isfile(path), path
+                      print('ok', os.path.basename(launch))
+          for pad in ('ps4', 'ps5'):
+              path = os.path.join(get_package_share_directory('roverrobotics_input_manager'),
+                                  'config', pad + '_controller_config.yaml')
+              assert os.path.isfile(path), path
+              print('ok', pad)
+          EOF
 
   # The generator's output is compared byte for byte, so it runs on the tool versions it was written with
   # (Ubuntu 24.04: OpenCV 4.6, numpy 1.26), not on the ones Lyrical brings. The worlds do not depend on ROS.

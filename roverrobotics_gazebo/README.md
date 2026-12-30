@@ -28,7 +28,7 @@ curbs 10 + 15 cm (y -18), ramps 10/20/25/30 deg from the flat (y -21/-24/-27/-30
 `flipper_gazebo.launch.py` starts the same simulation (default world `maze.sdf`).
 
 Drive it with `/cmd_vel` as on the real robot. The pad teleop with
-`roverrobotics_driver/config/topics_pro.yaml` works unchanged: left stick drives, right stick turns,
+`roverrobotics_input_manager/config/topics_pro.yaml` works unchanged: left stick drives, right stick turns,
 R2 / L2 move the flipper (angular.y, raw effort 28 to 55).
 
 ```bash
@@ -134,8 +134,8 @@ ros2 launch roverrobotics_gazebo sim_teleop.launch.py controller:=ps4 name:=mini
 ```
 
 `joy_linux` + `roverrobotics_input_manager`'s `joys_manager` with `config/sim_topics.yaml` (left stick drives, right
-stick turns, right stick up/down moves the Pro's flippers, D-pad steps the speed limits). The pad mappings in
-`config/` are copies of `roverrobotics_driver/config/ps{4,5}_controller_config.yaml`.
+stick turns, right stick up/down moves the Pro's flippers, D-pad steps the speed limits). The button maps
+are the ones the real robots use, `roverrobotics_input_manager/config/ps{4,5}_controller_config.yaml`.
 
 Only one simulation can run per `GZ_PARTITION`: `world.launch.py` and `pro_tracked_sim.launch.py` refuse to
 start when a Gazebo server is already running in it (two servers would share `/clock`, `/tf`,

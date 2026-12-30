@@ -7,9 +7,10 @@
 Left stick: forward/back. Right stick left/right: turn. Right stick up/down: Rover Pro flippers (angular.y).
 D-pad up/down and left/right: raise or lower the speed limits.
 
-Runs joy_linux (reads the pad) and roverrobotics_input_manager's joys_manager (pad -> Twist), the same nodes the
-real robots use, with the mapping in config/sim_topics.yaml. Needs: sudo apt install ros-lyrical-joy-linux, and
-roverrobotics_input_manager in the workspace (it comes with roverrobotics_ros2, see the README).
+Runs joy_linux (reads the pad) and roverrobotics_input_manager's joys_manager (pad -> Twist), the same nodes and
+button maps the real robots use, with the mapping in config/sim_topics.yaml. Needs:
+sudo apt install ros-lyrical-joy-linux, and roverrobotics_input_manager in the workspace (it comes with
+roverrobotics_ros2, see the README).
 """
 
 import os
@@ -49,7 +50,8 @@ def _launch(context):
         with os.fdopen(fd, 'w') as fh:
             yaml.safe_dump(topics, fh)
 
-    params = {'controller': os.path.join(share, 'config', '%s_controller_config.yaml' % controller),
+    params = {'controller': os.path.join(get_package_share_directory('roverrobotics_input_manager'),
+                                         'config', '%s_controller_config.yaml' % controller),
               'topics': topics_file}
     for key in ('max_lin_speed', 'max_ang_speed'):
         params[key] = float(cfg[key])
