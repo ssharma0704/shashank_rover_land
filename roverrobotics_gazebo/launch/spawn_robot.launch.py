@@ -5,7 +5,7 @@
   ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/mini1/cmd_vel         # drive it
 
 Arguments:
-  robot        pro | pro_4wd | pro_2wd | zero | mini | mini_2wd | miti | miti_65 | miti_neo | max | max_4wd |
+  robot        pro | pro_4wd | pro_2wd | zero | mini | miti | miti_neo | max | max_4wd |
                max_150 | max_150_neo | max_130 | max_130_neo | max_2wd | mega
   name         required, unique per robot (lower case, e.g. mini1): topics /<name>/cmd_vel,
                /<name>/odometry/wheels, /<name>/joint_states, /<name>/scan, /<name>/imu/data; frames <name>/odom,
