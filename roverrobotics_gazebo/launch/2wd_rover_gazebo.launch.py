@@ -21,7 +21,7 @@ def generate_launch_description():
             'P': LaunchConfiguration('pitch', default='0.00'),
             'Y': LaunchConfiguration('yaw', default='0.00')}
     urdf = os.path.join(get_package_share_directory(
-        'roverrobotics_description'), 'urdf', 'rover_2wd.urdf')
+        'roverrobotics_description'), 'urdf', 'rover', 'rover_2wd.urdf')
     world = LaunchConfiguration('world')
 
     robot_desc = ParameterValue(Command(['xacro ', urdf]),

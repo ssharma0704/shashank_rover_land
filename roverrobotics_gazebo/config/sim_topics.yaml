@@ -1,5 +1,5 @@
-# Pad -> /cmd_vel mapping for the simulation (sim_teleop.launch.py), from roverrobotics_ros2 (jazzy)
-# roverrobotics_driver/config/topics.yaml. sim_teleop.launch.py replaces the topic with /<name>/cmd_vel for a
+# Pad -> /cmd_vel mapping for the simulation (sim_teleop.launch.py), from roverrobotics_ros2 (lyrical)
+# roverrobotics_input_manager/config/topics.yaml. sim_teleop.launch.py replaces the topic with /<name>/cmd_vel for a
 # named robot. Left stick drives, right stick turns; right stick up/down is angular.y (Rover Pro flippers);
 # the D-pad steps the speed limits. The soft e-stop buttons publish but nothing in the simulation listens.
 joy_manager:

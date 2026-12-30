@@ -26,20 +26,20 @@ SPAWN_NODE = 'spawn_rover'    # ros_gz_sim create node that spawns a robot; its 
 
 # robot key -> (URDF in roverrobotics_description/urdf, camera mount x, z above base_link)
 WHEELED = {
-    'pro_4wd': ('rover_4wd.urdf', 0.25, 0.26),
-    'pro_2wd': ('rover_2wd.urdf', 0.25, 0.26),
-    'zero': ('rover_2wd.urdf', 0.25, 0.26),        # no Zero URDF exists; the 2WD + castor base stands in
-    'mini': ('mini.urdf', 0.25, 0.27),
-    'miti': ('miti.urdf', 0.25, 0.33),
-    'miti_neo': ('miti_neo.urdf', 0.25, 0.34),
-    'max': ('max_150.urdf', 0.30, 0.39),           # Max 4WD, 15 in wheels (same as max_4wd)
-    'max_4wd': ('max_150.urdf', 0.30, 0.39),
-    'max_150': ('max_150.urdf', 0.30, 0.39),       # same as max / max_4wd
-    'max_150_neo': ('max_150_neo.urdf', 0.30, 0.40),
-    'max_130': ('max_130.urdf', 0.30, 0.37),
-    'max_130_neo': ('max_130_neo.urdf', 0.30, 0.38),
-    'max_2wd': ('rover_2wd.urdf', 0.25, 0.26),     # no Max 2WD URDF exists; the 2WD + castor base stands in
-    'mega': ('mega.urdf', 0.55, 0.62),            # front of the payload deck, above the chassis lip
+    'pro_4wd': ('rover/rover_4wd.urdf', 0.25, 0.26),
+    'pro_2wd': ('rover/rover_2wd.urdf', 0.25, 0.26),
+    'zero': ('rover/rover_2wd.urdf', 0.25, 0.26),     # no Zero URDF exists; the 2WD + castor base stands in
+    'mini': ('mini/mini.urdf', 0.25, 0.27),
+    'miti': ('miti/miti.urdf', 0.25, 0.33),
+    'miti_neo': ('miti/miti_neo.urdf', 0.25, 0.34),
+    'max': ('max/max_150.urdf', 0.30, 0.39),          # Max 4WD, 15 in wheels (same as max_4wd)
+    'max_4wd': ('max/max_150.urdf', 0.30, 0.39),
+    'max_150': ('max/max_150.urdf', 0.30, 0.39),      # same as max / max_4wd
+    'max_150_neo': ('max/max_150_neo.urdf', 0.30, 0.40),
+    'max_130': ('max/max_130.urdf', 0.30, 0.37),
+    'max_130_neo': ('max/max_130_neo.urdf', 0.30, 0.38),
+    'max_2wd': ('rover/rover_2wd.urdf', 0.25, 0.26),  # no Max 2WD URDF exists; the 2WD + castor base stands in
+    'mega': ('mega/mega.urdf', 0.55, 0.62),           # front of the payload deck, above the chassis lip
 }
 ROBOTS = ['pro'] + list(WHEELED)
 PRO_CAMERA = (0.25, 0.22)
@@ -112,7 +112,7 @@ def strip_world_systems(xml):
 def _description(desc_share, robot):
     import xacro
     if robot == 'pro':
-        doc = xacro.process_file(os.path.join(desc_share, 'urdf', 'flipper.urdf'),
+        doc = xacro.process_file(os.path.join(desc_share, 'urdf', 'rover', 'flipper.urdf'),
                                  mappings={'sensors': 'true', 'sim_wheels': 'true'})
     else:
         doc = xacro.process_file(os.path.join(desc_share, 'urdf', WHEELED[robot][0]))

@@ -75,7 +75,7 @@ def _gazebo(context):
 
 def generate_launch_description():
     urdf = os.path.join(get_package_share_directory('roverrobotics_description'),
-                        'urdf', 'flipper.urdf')
+                        'urdf', 'rover', 'flipper.urdf')
     rviz_config = os.path.join(get_package_share_directory('roverrobotics_description'),
                                'rviz', 'urdf.rviz')
     robot_desc = ParameterValue(
