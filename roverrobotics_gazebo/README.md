@@ -94,7 +94,7 @@ ros2 launch roverrobotics_gazebo world.launch.py world:=sidewalk list_zones:=tru
 | Argument | Default | |
 |---|---|---|
 | `world` | `proving_ground` | `proving_ground` (the Rover Land proving ground; `rover_land` is an alias), `sidewalk`, or a path to an .sdf (then `spawn_zone:=custom x:= y:= z:= yaw:=`) |
-| `robot` | `pro` | `pro` (tracked, flippers; uses `pro_tracked_sim.launch.py`), `pro_4wd`, `pro_2wd`, `zero`, `mini`, `mini_2wd`, `miti`, `miti_65`, `miti_neo`, `max` (= `max_4wd` = `max_150`, 15 in wheels), `max_4wd`, `max_150`, `max_150_neo`, `max_130`, `max_130_neo`, `max_2wd`, `mega`, `none` |
+| `robot` | `pro` | `pro` (tracked, flippers; uses `pro_tracked_sim.launch.py`), `pro_4wd`, `pro_2wd`, `zero`, `mini`, `miti`, `miti_neo`, `max` (= `max_4wd` = `max_150`, 15 in wheels), `max_4wd`, `max_150`, `max_150_neo`, `max_130`, `max_130_neo`, `max_2wd`, `mega`, `none` |
 | `spawn_zone` | first zone of the world | a name from `worlds/zones.yaml` |
 | `drone` | `false` | spawn the quadcopter at `drone_zone` (default `drone_pad`; in the sidewalk world 1.5 m left of the robot) |
 | `camera` | `false` | mount a 1280x720 forward camera on the robot: `/front_camera/image`, `/front_camera/camera_info` |
@@ -174,13 +174,13 @@ There is no Zero or Max 2WD description in `roverrobotics_description`; `zero` a
 
 Wheeled robots: `/cmd_vel`, `/odometry/wheels`, `/tf` (odom -> base_link from `DiffDrive`, plus the URDF
 frames from `robot_state_publisher`), `/joint_states`, `/scan`, `/imu/data`, as in the per-robot launches
-(`mini_2wd`, `max_130_neo` and `max_150_neo` URDFs have no lidar or IMU). Note that gz `DiffDrive` keeps the last command (no timeout).
+(`max_130_neo` and `max_150_neo` URDFs have no lidar or IMU). Note that gz `DiffDrive` keeps the last command (no timeout).
 The `DiffDrive` `wheel_radius` of each URDF equals the rolling radius of its wheel mesh, so wheel odometry
 matches the distance driven (the Max 15 in and Mega URDFs used 0.155 m before, so they drove 1.21x / 1.69x
 the commanded distance). Turns: the 4WD bases skid-steer; on concrete the body turns 45-68 % of the
 commanded angle (2WD + castor bases ~98 %), while `/odometry/wheels` reports the commanded geometric turn
 (like real wheel odometry without an effective track width). Robots without a lidar in their URDF
-(`mini_2wd`, `max_130_neo`, `max_150_neo`) get a helper model that loads the gz Sensors system (for
+(`max_130_neo`, `max_150_neo`) get a helper model that loads the gz Sensors system (for
 `robot:=none` only with `camera:=true` or `drone:=true`), so cameras render.
 
 ### Rover Land proving ground (`worlds/rover_proving_ground.sdf`)

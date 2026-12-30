@@ -9,7 +9,7 @@
 Arguments:
   world        proving_ground (Rover Land; alias rover_land) | sidewalk | an extra world: depot | maze | warehouse |
                pro_climb | pro_tracks | path to an .sdf (extra worlds have no zones: x/y/z/yaw via spawn_zone:=custom)
-  robot        pro (tracked, flippers) | pro_4wd | pro_2wd | zero | mini | mini_2wd | miti | miti_65 |
+  robot        pro (tracked, flippers) | pro_4wd | pro_2wd | zero | mini | miti |
                miti_neo | max (= max_4wd = max_150) | max_4wd | max_150 | max_150_neo | max_130 |
                max_130_neo | max_2wd | mega | none
   spawn_zone   a zone name from worlds/zones.yaml (default: first zone of the world); list_zones:=true prints them;
